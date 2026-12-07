@@ -10,12 +10,12 @@ class PageController extends Controller
 {
     public function home()
     {
-        return view('home');
+        return view('pages.home');
     }
 
     public function about()
     {
-        return view('about');
+        return view('pages.about');
     }
 
     public function catalog(Request $request)
@@ -35,9 +35,9 @@ class PageController extends Controller
         }
 
         $products = $query->orderBy('name')->get();
-        $categories = Product::query()->select('category')->distinct()->orderBy('category')->pluck('category');
+$categories = Product::query()->select('category')->distinct()->orderBy('category')->pluck('category');
 
-        return view('catalog.index', compact('products', 'categories'));
+return view('catalog.index', compact('products', 'categories'));
     }
 
     public function contactCreate()
