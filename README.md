@@ -1,4 +1,4 @@
-# TechFix — Local Computer Repair Shop Tracking System (IT ELEC 1)
+# TechFix — TECHFIX: Computer Repair Shop Management System (IT ELEC 1)
 
 A Laravel + MySQL web application for tracking customer repair tickets, device diagnostics, technician assignments, and repair billing.
 
