@@ -1,25 +1,50 @@
-# TechFix — TECHFIX: Computer Repair Shop Management System (IT ELEC 1)
+# TechFix Computer Repair Shop Management System
 
-A Laravel + MySQL web application for tracking customer repair tickets, device diagnostics, technician assignments, and repair billing.
+Laravel + MySQL system for a local computer and cellphone repair shop: public pages, repair requests with ticket tracking, an admin area, and a JSON web service.
 
-## Team Members
-* **Rich Loue Y. Arapoc** — Project Lead / Database & Backend Architecture
-* **Eric Tejas Inoc** — Hardware Repair Module & Seeding
-* **Clark Amores** — Diagnostics & Ticket Workflow
+## Features
+- Public pages: Home, About, Catalog (search + category filter), Contact Us
+- Repair request form (database transaction, validation, session flash) and Track Status page
+- Admin catalog management at `/admin/catalog` (create, list, edit, delete with confirmation)
+- Admin ticket queue at `/admin/tickets` with search (customer, ticket number, serial) and status filter
+- Quick status update per ticket (Pending, Diagnosing, In Progress, Completed, Released)
+- Ticket edit page: technician, diagnosis notes, status, and parts/service line items with automatic total
+- Ticket deletion with confirmation (its line items are deleted too)
+- JSON endpoint: `GET /api/catalog` (optional `?search=` and `?category=`)
 
-## Tech Stack
-* **Framework:** Laravel (PHP 8.2+)
-* **Database:** MySQL (`techfix_db` via XAMPP)
-* **Frontend:** Blade Templates (Upcoming M3)
+## Requirements
+PHP 8.2+, Composer, MySQL (XAMPP), Git
 
-## Database Schema Overview
-* `customers` — Stores client contact details (`hasMany` devices)
-* `technicians` — Stores shop technicians and specializations (`hasMany` repair tickets)
-* `devices` — Tracks customer laptops/desktops (`belongsTo` customer, `hasMany` repair tickets)
-* `repair_tickets` — Tracks repair status, issue descriptions, diagnosis notes, and costs (`belongsTo` device & technician)
+## Setup
+1. `git clone https://github.com/Louie789789/itelec1-techfix.git` and `cd itelec1-techfix`
+2. `composer install`
+3. Copy `.env.example` to `.env` (`copy .env.example .env` on Windows, `cp .env.example .env` on Mac/Linux)
+4. In `.env` set `DB_CONNECTION=mysql`, `DB_HOST=127.0.0.1`, `DB_PORT=3306`, `DB_DATABASE=techfix_db`, `DB_USERNAME=root`, `DB_PASSWORD=` (blank for XAMPP)
+5. Start Apache and MySQL in XAMPP and create an empty database `techfix_db`
+6. `php artisan key:generate`
+7. `php artisan migrate:fresh --seed`
+8. `php artisan serve` then open http://127.0.0.1:8000
 
-## Local Setup Instructions
-1. Clone the repository:
-   ```bash
-   git clone [https://github.com/Louie789789/itelec1-techfix.git](https://github.com/Louie789789/itelec1-techfix.git)
-   cd itelec1-techfix
+## Pages
+| URL | Purpose |
+|---|---|
+| `/` , `/about`, `/catalog`, `/contact` | Public pages |
+| `/request` | Submit a repair request |
+| `/status` , `/status/{id}` | Track a repair ticket |
+| `/admin/catalog` | Manage catalog items |
+| `/admin/tickets` | Ticket queue, search, status filter and status update |
+| `/admin/tickets/{id}/edit` | Diagnosis, technician, line items and total |
+| `/api/catalog` | Catalog as JSON |
+
+Run `php artisan route:list` to see every route.
+
+## Known limitation
+The `/admin` pages have no login. Anyone who knows the URL can open them.
+
+## Milestone tags
+m1, m2, m3, m4, m5, final
+
+## Group
+TechFix: Rich Louie Y. Arapoc, Clark Kent Amores, Eric T. Inoc
+
+Never commit `.env` or any file containing passwords. Use `.env.example` instead.
