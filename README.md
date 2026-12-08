@@ -60,3 +60,5 @@ Never commit `.env` or any file containing passwords. Use `.env.example` instead
 - Rich Louie Y. Arapoc - Project Lead / Database & Backend Architecture 
 - Clark Kent Amores - Hardware Repair Module & Seeding 
 - Eric Tejas Inoc - Diagnostics & Ticket Workflow 
+ 
+- Verified M5 and M6 milestone tags (`m5` and `m6`). 
