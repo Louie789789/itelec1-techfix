@@ -53,3 +53,4 @@ m1, m2, m3, m4, m5, m6 (final), final
 TechFix: Rich Louie Y. Arapoc, Clark Kent Amores, Eric T. Inoc
 
 Never commit `.env` or any file containing passwords. Use `.env.example` instead.
+ 
