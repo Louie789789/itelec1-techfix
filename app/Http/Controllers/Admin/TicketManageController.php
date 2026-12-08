@@ -41,8 +41,12 @@ class TicketManageController extends Controller
         if (!$hasItems) {
             $ticket->estimated_cost = $data['estimated_cost'] ?? 0;
         }
-        if (in_array($data['status'], ['Completed', 'Released'], true) && !$ticket->completed_date) {
-            $ticket->completed_date = now()->toDateString();
+        if (in_array($data['status'], ['Completed', 'Released'], true)) {
+            // first time the ticket is finished: record the date
+            $ticket->completed_date = $ticket->completed_date ?: now()->toDateString();
+        } else {
+            // moved back to an open status: it is no longer completed
+            $ticket->completed_date = null;
         }
         $ticket->save();
 
