@@ -38,11 +38,16 @@ PHP 8.2+, Composer, MySQL (XAMPP), Git
 
 Run `php artisan route:list` to see every route.
 
+## Admin usage
+- `/admin/catalog`: Add Catalog Item, Edit, and Delete (a confirmation page appears before anything is deleted).
+- `/admin/tickets`: search by customer, ticket number or serial; change a ticket's status from the dropdown; Edit opens diagnosis notes and line items.
+- `/api/catalog`: read-only JSON, e.g. `/api/catalog?category=Upgrades`.
+
 ## Known limitation
-The `/admin` pages have no login. Anyone who knows the URL can open them.
+The `/admin` pages have no login. Anyone who knows the URL can open them. Statuses can also be moved in any order.
 
 ## Milestone tags
-m1, m2, m3, m4, m5, final
+m1, m2, m3, m4, m5, m6 (final), final
 
 ## Group
 TechFix: Rich Louie Y. Arapoc, Clark Kent Amores, Eric T. Inoc
