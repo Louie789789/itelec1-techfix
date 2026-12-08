@@ -56,3 +56,7 @@ Never commit `.env` or any file containing passwords. Use `.env.example` instead
  
  
 - Run `php artisan migrate:fresh --seed` on a fresh database. 
+ 
+- Rich Louie Y. Arapoc - Project Lead / Database & Backend Architecture 
+- Clark Kent Amores - Hardware Repair Module & Seeding 
+- Eric Tejas Inoc - Diagnostics & Ticket Workflow 
