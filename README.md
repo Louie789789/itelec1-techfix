@@ -47,7 +47,7 @@ Run `php artisan route:list` to see every route.
 The `/admin` pages have no login. Anyone who knows the URL can open them. Statuses can also be moved in any order.
 
 ## Milestone tags
-m1, m2, m3, m4, m5, m6 (final), final
+m1, m2, m3, m4, m5, m6
 
 ## Group
 TechFix: Rich Louie Y. Arapoc, Clark Kent Amores, Eric T. Inoc
