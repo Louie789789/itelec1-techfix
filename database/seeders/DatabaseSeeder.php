@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\Customer;
 use App\Models\Device;
+use App\Models\Product;
 use App\Models\RepairTicket;
 use App\Models\Technician;
 use App\Models\User;
@@ -237,6 +238,61 @@ class DatabaseSeeder extends Seeder
 
         foreach ($tickets as $ticket) {
             RepairTicket::create($ticket);
+        }
+
+        $products = [
+            [
+                'name' => 'Smartphone OLED / LCD Screen Replacement',
+                'category' => 'Cellphone Repair',
+                'description' => 'OEM-grade display assembly swap with touch calibration and adhesive sealing.',
+                'price' => 2800.00,
+            ],
+            [
+                'name' => 'Cellphone Battery & Charging Port Service',
+                'category' => 'Cellphone Repair',
+                'description' => 'High-capacity replacement battery or Type-C / Lightning charging flex replacement.',
+                'price' => 1250.00,
+            ],
+            [
+                'name' => 'Full Hardware & Board Diagnostics',
+                'category' => 'Diagnostics',
+                'description' => 'Comprehensive thermal, battery health, storage SMART, and motherboard voltage testing.',
+                'price' => 450.00,
+            ],
+            [
+                'name' => 'Windows 10/11 OS Reformat & Driver Setup',
+                'category' => 'Software & OS',
+                'description' => 'Clean operating system installation, essential drivers, and malware cleanup.',
+                'price' => 800.00,
+            ],
+            [
+                'name' => '512GB NVMe M.2 SSD Upgrade Kit + Cloning',
+                'category' => 'Upgrades',
+                'description' => 'High-speed PCIe NVMe solid-state drive installation including full OS data migration.',
+                'price' => 3200.00,
+            ],
+            [
+                'name' => '16GB DDR4 Laptop / Desktop RAM Upgrade',
+                'category' => 'Upgrades',
+                'description' => 'Dual-channel memory module upgrade with stability and memtest verification.',
+                'price' => 2400.00,
+            ],
+            [
+                'name' => 'Deep Cooling Clean & Thermal Paste Repaste',
+                'category' => 'Maintenance',
+                'description' => 'Dust removal from fans/heatsinks and high-conductivity thermal compound application.',
+                'price' => 950.00,
+            ],
+            [
+                'name' => '65W GaN Fast Charger & Braided USB-C Cable',
+                'category' => 'Accessories',
+                'description' => 'Dual-port compact GaN power adapter compatible with smartphones and USB-C laptops.',
+                'price' => 1150.00,
+            ],
+        ];
+
+        foreach ($products as $product) {
+            Product::create($product);
         }
     }
 }

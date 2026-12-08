@@ -210,7 +210,7 @@
             margin-bottom: 14px;
         }
 
-        /* Global Form Styling (Fixes Contact Us & Repair Request Forms) */
+        /* Global Form Styling */
         main form:not(.filter-form) {
             background: var(--bg-surface);
             border: 1px solid var(--border-subtle);
@@ -429,6 +429,8 @@
                 <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'active' : '' }}">Home</a>
                 <a href="{{ route('about') }}" class="{{ request()->routeIs('about') ? 'active' : '' }}">About</a>
                 <a href="{{ route('catalog.index') }}" class="{{ request()->routeIs('catalog.*') ? 'active' : '' }}">Catalog</a>
+                <a href="{{ route('request.create') }}" class="{{ request()->routeIs('request.create') ? 'active' : '' }}">Request Repair</a>
+                <a href="{{ route('request.track') }}" class="{{ request()->routeIs('request.track', 'request.status') ? 'active' : '' }}">Track Status</a>
                 <a href="{{ route('contact.create') }}" class="{{ request()->routeIs('contact.*') ? 'active' : '' }}">Contact Us</a>
             </nav>
         </div>
